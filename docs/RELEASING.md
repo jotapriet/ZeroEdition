@@ -1,0 +1,42 @@
+# Compilación y distribución
+
+## APK de desarrollo
+
+Con JDK 25 (o descarga automática del toolchain por Gradle), Android SDK 37 y Build Tools 36.0.0 disponibles:
+
+```sh
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+```
+
+Android Studio incluye un JDK adecuado. Configura `sdk.dir` en tu archivo **local** `local.properties` o usa `ANDROID_HOME`. El SDK y las dependencias se descargan desde sus repositorios oficiales.
+
+## APK pública firmada
+
+Exporta estas variables desde tu gestor de secretos o tu sesión local:
+
+- `ZEROEDITION_KEYSTORE_PATH`: ruta de tu keystore privado.
+- `ZEROEDITION_STORE_PASSWORD`: contraseña del keystore.
+- `ZEROEDITION_KEY_ALIAS`: alias de la clave.
+- `ZEROEDITION_KEY_PASSWORD`: contraseña de la clave.
+
+```sh
+./gradlew :app:assembleRelease :app:testDebugUnitTest :app:lintRelease --no-configuration-cache
+```
+
+La APK se genera en `app/build/outputs/apk/release/app-release.apk`. Sin variables de firma, la variante release se genera sin firmar y no se debe distribuir como una APK instalable. No se usa la clave de desarrollo para las releases públicas.
+
+Verifica la firma con `apksigner verify --verbose --print-certs`, calcula SHA-256 y adjunta a GitHub Releases `ZeroEdition.apk` y `SHA256SUMS.txt`. Se mantienen nombres estables para que el enlace `releases/latest/download/ZeroEdition.apk` siga funcionando en la landing. El código de la APK debe corresponder al commit etiquetado de su release.
+
+La primera APK pública y las compilaciones de desarrollo tienen firmas distintas. No se puede instalar una sobre la otra. Desinstalar elimina los datos locales; no se recomienda hacerlo sin valorar esa pérdida.
+
+## Landing en Vercel
+
+Importa `jotapriet/ZeroEdition` con la raíz del repositorio como Root Directory y Framework Preset **Other**. `vercel.json` establece `landing` como directorio estático y omite instalación y compilación. Solo se sirve esa carpeta; el código Android y los archivos locales no son contenido web.
+
+La landing no usa dependencias, JavaScript, cookies ni analítica. Para verla localmente:
+
+```sh
+node tools/preview-landing.mjs
+```
+
+Abre `http://127.0.0.1:4173`. No despliegues la raíz del repositorio sin respetar `outputDirectory`.

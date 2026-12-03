@@ -1,0 +1,469 @@
+{
+  "topics": [
+    {
+      "sortOrder": 0,
+      "name": "General",
+      "id": "general"
+    },
+    {
+      "sortOrder": 1,
+      "name": "Política",
+      "id": "politics"
+    },
+    {
+      "sortOrder": 2,
+      "name": "Deportes",
+      "id": "sports"
+    },
+    {
+      "sortOrder": 3,
+      "name": "Cultura",
+      "id": "culture"
+    },
+    {
+      "sortOrder": 4,
+      "name": "Videojuegos",
+      "id": "gaming"
+    },
+    {
+      "sortOrder": 5,
+      "name": "Anime / Manga",
+      "id": "anime"
+    },
+    {
+      "sortOrder": 6,
+      "name": "Cine",
+      "id": "cinema"
+    },
+    {
+      "sortOrder": 7,
+      "name": "Sucesos",
+      "id": "crime"
+    },
+    {
+      "sortOrder": 8,
+      "name": "Economía",
+      "id": "economy"
+    },
+    {
+      "sortOrder": 9,
+      "name": "Tecnología",
+      "id": "technology"
+    },
+    {
+      "id": "music",
+      "name": "Música",
+      "sortOrder": 10
+    }
+  ],
+  "version": 2,
+  "sources": [
+    {
+      "feedUrl": "https://www.animenewsnetwork.com/all/rss.xml?ann-edition=us",
+      "topics": [
+        "anime"
+      ],
+      "name": "Anime News Network",
+      "language": "EN",
+      "publisherKey": "animenewsnetwork.com",
+      "id": "en-ann",
+      "websiteUrl": "https://animenewsnetwork.com"
+    },
+    {
+      "feedUrl": "https://feeds.arstechnica.com/arstechnica/index",
+      "topics": [
+        "technology"
+      ],
+      "name": "Ars Technica",
+      "language": "EN",
+      "publisherKey": "arstechnica.com",
+      "id": "en-ars",
+      "websiteUrl": "https://arstechnica.com"
+    },
+    {
+      "feedUrl": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "topics": [
+        "economy"
+      ],
+      "name": "BBC Business",
+      "language": "EN",
+      "publisherKey": "bbc.com",
+      "id": "en-bbc-business",
+      "websiteUrl": "https://bbc.com"
+    },
+    {
+      "feedUrl": "https://feeds.bbci.co.uk/news/politics/rss.xml",
+      "topics": [
+        "politics"
+      ],
+      "name": "BBC Politics",
+      "language": "EN",
+      "publisherKey": "bbc.com",
+      "id": "en-bbc-politics",
+      "websiteUrl": "https://bbc.com"
+    },
+    {
+      "feedUrl": "https://feeds.bbci.co.uk/sport/rss.xml",
+      "topics": [
+        "sports"
+      ],
+      "name": "BBC Sport",
+      "language": "EN",
+      "publisherKey": "bbc.com",
+      "id": "en-bbc-sport",
+      "websiteUrl": "https://bbc.com"
+    },
+    {
+      "feedUrl": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "topics": [
+        "technology"
+      ],
+      "name": "BBC Technology",
+      "language": "EN",
+      "publisherKey": "bbc.com",
+      "id": "en-bbc-tech",
+      "websiteUrl": "https://bbc.com"
+    },
+    {
+      "feedUrl": "https://feeds.bbci.co.uk/news/rss.xml",
+      "topics": [
+        "general"
+      ],
+      "name": "BBC News",
+      "language": "EN",
+      "publisherKey": "bbc.com",
+      "id": "en-bbc",
+      "websiteUrl": "https://bbc.com"
+    },
+    {
+      "feedUrl": "https://www.theguardian.com/culture/rss",
+      "topics": [
+        "culture"
+      ],
+      "name": "The Guardian Culture",
+      "language": "EN",
+      "publisherKey": "theguardian.com",
+      "id": "en-guardian-culture",
+      "websiteUrl": "https://theguardian.com"
+    },
+    {
+      "feedUrl": "https://www.theguardian.com/film/rss",
+      "topics": [
+        "cinema"
+      ],
+      "name": "The Guardian Film",
+      "language": "EN",
+      "publisherKey": "theguardian.com",
+      "id": "en-guardian-film",
+      "websiteUrl": "https://theguardian.com"
+    },
+    {
+      "feedUrl": "https://www.theguardian.com/games/rss",
+      "topics": [
+        "gaming"
+      ],
+      "name": "The Guardian Games",
+      "language": "EN",
+      "publisherKey": "theguardian.com",
+      "id": "en-guardian-games",
+      "websiteUrl": "https://theguardian.com"
+    },
+    {
+      "feedUrl": "https://www.theguardian.com/international/rss",
+      "topics": [
+        "general"
+      ],
+      "name": "The Guardian",
+      "language": "EN",
+      "publisherKey": "theguardian.com",
+      "id": "en-guardian",
+      "websiteUrl": "https://theguardian.com"
+    },
+    {
+      "feedUrl": "https://www.theverge.com/rss/index.xml",
+      "topics": [
+        "technology"
+      ],
+      "name": "The Verge",
+      "language": "EN",
+      "publisherKey": "theverge.com",
+      "id": "en-verge",
+      "websiteUrl": "https://theverge.com"
+    },
+    {
+      "feedUrl": "https://www.20minutos.es/rss/",
+      "topics": [
+        "general"
+      ],
+      "name": "20 Minutos",
+      "language": "ES",
+      "publisherKey": "20minutos.es",
+      "id": "es-20minutos",
+      "websiteUrl": "https://20minutos.es"
+    },
+    {
+      "feedUrl": "https://www.3djuegos.com/index.xml",
+      "topics": [
+        "gaming"
+      ],
+      "name": "3DJuegos",
+      "language": "ES",
+      "publisherKey": "3djuegos.com",
+      "id": "es-3djuegos",
+      "websiteUrl": "https://3djuegos.com"
+    },
+    {
+      "feedUrl": "https://feeds.as.com/mrss-s/pages/as/site/as.com/portada",
+      "topics": [
+        "sports"
+      ],
+      "name": "AS",
+      "language": "ES",
+      "publisherKey": "as.com",
+      "id": "es-as",
+      "websiteUrl": "https://as.com"
+    },
+    {
+      "feedUrl": "https://feeds.bbci.co.uk/mundo/rss.xml",
+      "topics": [
+        "general"
+      ],
+      "name": "BBC Mundo",
+      "language": "ES",
+      "publisherKey": "bbc.com",
+      "id": "es-bbc",
+      "websiteUrl": "https://bbc.com"
+    },
+    {
+      "feedUrl": "https://www.eldiario.es/rss/",
+      "topics": [
+        "politics"
+      ],
+      "name": "elDiario.es",
+      "language": "ES",
+      "publisherKey": "eldiario.es",
+      "id": "es-eldiario",
+      "websiteUrl": "https://eldiario.es"
+    },
+    {
+      "feedUrl": "https://www.espinof.com/index.xml",
+      "topics": [
+        "cinema"
+      ],
+      "name": "Espinof",
+      "language": "ES",
+      "publisherKey": "espinof.com",
+      "id": "es-espinof",
+      "websiteUrl": "https://espinof.com"
+    },
+    {
+      "feedUrl": "https://www.genbeta.com/index.xml",
+      "topics": [
+        "technology"
+      ],
+      "name": "Genbeta",
+      "language": "ES",
+      "publisherKey": "genbeta.com",
+      "id": "es-genbeta",
+      "websiteUrl": "https://genbeta.com"
+    },
+    {
+      "feedUrl": "https://japonismo.com/feed",
+      "topics": [
+        "culture"
+      ],
+      "name": "Japonismo",
+      "language": "ES",
+      "publisherKey": "japonismo.com",
+      "id": "es-japonismo",
+      "websiteUrl": "https://japonismo.com"
+    },
+    {
+      "feedUrl": "https://e00-marca.uecdn.es/rss/portada.xml",
+      "topics": [
+        "sports"
+      ],
+      "name": "Marca",
+      "language": "ES",
+      "publisherKey": "marca.com",
+      "id": "es-marca",
+      "websiteUrl": "https://marca.com"
+    },
+    {
+      "feedUrl": "https://www.microsiervos.com/index.xml",
+      "topics": [
+        "technology"
+      ],
+      "name": "Microsiervos",
+      "language": "ES",
+      "publisherKey": "microsiervos.com",
+      "id": "es-microsiervos",
+      "websiteUrl": "https://microsiervos.com"
+    },
+    {
+      "feedUrl": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+      "topics": [
+        "general"
+      ],
+      "name": "El Mundo",
+      "language": "ES",
+      "publisherKey": "elmundo.es",
+      "id": "es-mundo",
+      "websiteUrl": "https://elmundo.es"
+    },
+    {
+      "feedUrl": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+      "topics": [
+        "general"
+      ],
+      "name": "El País",
+      "language": "ES",
+      "publisherKey": "elpais.com",
+      "id": "es-pais",
+      "websiteUrl": "https://elpais.com"
+    },
+    {
+      "feedUrl": "https://ramenparados.com/feed/",
+      "topics": [
+        "anime"
+      ],
+      "name": "Ramen para Dos",
+      "language": "ES",
+      "publisherKey": "ramenparados.com",
+      "id": "es-ramen",
+      "websiteUrl": "https://ramenparados.com"
+    },
+    {
+      "feedUrl": "https://www.europapress.es/rss/rss.aspx?ch=00066",
+      "topics": [
+        "crime"
+      ],
+      "name": "Europa Press Sucesos",
+      "language": "ES",
+      "publisherKey": "europapress.es",
+      "id": "es-sucesos",
+      "websiteUrl": "https://europapress.es"
+    },
+    {
+      "feedUrl": "https://vandal.elespanol.com/xml.cgi",
+      "topics": [
+        "gaming"
+      ],
+      "name": "Vandal",
+      "language": "ES",
+      "publisherKey": "vandal.elespanol.com",
+      "id": "es-vandal",
+      "websiteUrl": "https://vandal.elespanol.com"
+    },
+    {
+      "feedUrl": "https://www.vidaextra.com/index.xml",
+      "topics": [
+        "gaming"
+      ],
+      "name": "Vida Extra",
+      "language": "ES",
+      "publisherKey": "vidaextra.com",
+      "id": "es-vidaextra",
+      "websiteUrl": "https://vidaextra.com"
+    },
+    {
+      "feedUrl": "https://www.xataka.com/index.xml",
+      "topics": [
+        "technology"
+      ],
+      "name": "Xataka",
+      "language": "ES",
+      "publisherKey": "xataka.com",
+      "id": "es-xataka",
+      "websiteUrl": "https://xataka.com"
+    },
+    {
+      "id": "en-pitchfork",
+      "name": "Pitchfork",
+      "feedUrl": "https://pitchfork.com/feed/feed-news/rss",
+      "websiteUrl": "https://pitchfork.com",
+      "publisherKey": "pitchfork.com",
+      "language": "EN",
+      "topics": [
+        "music"
+      ]
+    },
+    {
+      "id": "es-muzikalia",
+      "name": "Muzikalia",
+      "feedUrl": "https://muzikalia.com/feed/",
+      "websiteUrl": "https://muzikalia.com",
+      "publisherKey": "muzikalia.com",
+      "language": "ES",
+      "topics": [
+        "music"
+      ]
+    },
+    {
+      "id": "en-guardian-music",
+      "name": "The Guardian Music",
+      "feedUrl": "https://www.theguardian.com/music/rss",
+      "websiteUrl": "https://theguardian.com",
+      "publisherKey": "theguardian.com",
+      "language": "EN",
+      "topics": [
+        "music"
+      ]
+    },
+    {
+      "id": "en-stereogum",
+      "name": "Stereogum",
+      "feedUrl": "https://www.stereogum.com/feed/",
+      "websiteUrl": "https://stereogum.com",
+      "publisherKey": "stereogum.com",
+      "language": "EN",
+      "topics": [
+        "music"
+      ]
+    },
+    {
+      "id": "es-jenesaispop",
+      "name": "JENESAISPOP",
+      "feedUrl": "https://jenesaispop.com/feed/",
+      "websiteUrl": "https://jenesaispop.com",
+      "publisherKey": "jenesaispop.com",
+      "language": "ES",
+      "topics": [
+        "music"
+      ]
+    },
+    {
+      "id": "en-nme",
+      "name": "NME Music",
+      "feedUrl": "https://www.nme.com/news/music/feed",
+      "websiteUrl": "https://nme.com",
+      "publisherKey": "nme.com",
+      "language": "EN",
+      "topics": [
+        "music"
+      ]
+    },
+    {
+      "id": "es-mondosonoro",
+      "name": "MondoSonoro",
+      "feedUrl": "https://www.mondosonoro.com/feed/",
+      "websiteUrl": "https://mondosonoro.com",
+      "publisherKey": "mondosonoro.com",
+      "language": "ES",
+      "topics": [
+        "music"
+      ]
+    },
+    {
+      "id": "es-efeeme",
+      "name": "EFE EME",
+      "feedUrl": "https://www.efeeme.com/feed/",
+      "websiteUrl": "https://efeeme.com",
+      "publisherKey": "efeeme.com",
+      "language": "ES",
+      "topics": [
+        "music"
+      ]
+    }
+  ]
+}

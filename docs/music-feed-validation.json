@@ -1,0 +1,58 @@
+[
+  {
+    "row": "en-pitchfork|Pitchfork|https://pitchfork.com/feed/feed-news/rss|pitchfork.com|EN",
+    "ok": true,
+    "status": 200,
+    "items": 29,
+    "error": null
+  },
+  {
+    "row": "es-muzikalia|Muzikalia|https://muzikalia.com/feed/|muzikalia.com|ES",
+    "ok": true,
+    "status": 200,
+    "items": 50,
+    "error": null
+  },
+  {
+    "row": "en-guardian-music|The Guardian Music|https://www.theguardian.com/music/rss|theguardian.com|EN",
+    "ok": true,
+    "status": 200,
+    "items": 26,
+    "error": null
+  },
+  {
+    "row": "en-stereogum|Stereogum|https://www.stereogum.com/feed/|stereogum.com|EN",
+    "ok": true,
+    "status": 200,
+    "items": 40,
+    "error": null
+  },
+  {
+    "row": "es-jenesaispop|JENESAISPOP|https://jenesaispop.com/feed/|jenesaispop.com|ES",
+    "ok": true,
+    "status": 200,
+    "items": 10,
+    "error": null
+  },
+  {
+    "row": "en-nme|NME Music|https://www.nme.com/news/music/feed|nme.com|EN",
+    "ok": true,
+    "status": 200,
+    "items": 10,
+    "error": null
+  },
+  {
+    "row": "es-mondosonoro|MondoSonoro|https://www.mondosonoro.com/feed/|mondosonoro.com|ES",
+    "ok": true,
+    "status": 200,
+    "items": 10,
+    "error": null
+  },
+  {
+    "row": "es-efeeme|EFE EME|https://www.efeeme.com/feed/|efeeme.com|ES",
+    "ok": true,
+    "status": 200,
+    "items": 10,
+    "error": null
+  }
+]

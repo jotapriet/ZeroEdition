@@ -1,0 +1,266 @@
+[
+  {
+    "row": "en-ann|Anime News Network|https://www.animenewsnetwork.com/all/rss.xml?ann-edition=us|animenewsnetwork.com|EN|anime",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 131,
+    "error": null
+  },
+  {
+    "row": "en-ars|Ars Technica|https://feeds.arstechnica.com/arstechnica/index|arstechnica.com|EN|technology",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 20,
+    "error": null
+  },
+  {
+    "row": "en-bbc-business|BBC Business|https://feeds.bbci.co.uk/news/business/rss.xml|bbc.com|EN|economy",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 57,
+    "error": null
+  },
+  {
+    "row": "en-bbc-politics|BBC Politics|https://feeds.bbci.co.uk/news/politics/rss.xml|bbc.com|EN|politics",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 61,
+    "error": null
+  },
+  {
+    "row": "en-bbc-sport|BBC Sport|https://feeds.bbci.co.uk/sport/rss.xml|bbc.com|EN|sports",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 66,
+    "error": null
+  },
+  {
+    "row": "en-bbc-tech|BBC Technology|https://feeds.bbci.co.uk/news/technology/rss.xml|bbc.com|EN|technology",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 21,
+    "error": null
+  },
+  {
+    "row": "en-bbc|BBC News|https://feeds.bbci.co.uk/news/rss.xml|bbc.com|EN|general",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 35,
+    "error": null
+  },
+  {
+    "row": "en-crunchyroll|Crunchyroll|https://www.crunchyroll.com/news/rss|crunchyroll.com|EN|anime",
+    "ok": false,
+    "status": 0,
+    "root": "",
+    "items": 0,
+    "error": "Exception calling \"Load\" with \"1\" argument(s): \"The ';' character, hexadecimal value 0x3B, cannot be included in a name. Line 1, position 5785.\""
+  },
+  {
+    "row": "en-guardian-culture|The Guardian Culture|https://www.theguardian.com/culture/rss|theguardian.com|EN|culture",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 68,
+    "error": null
+  },
+  {
+    "row": "en-guardian-film|The Guardian Film|https://www.theguardian.com/film/rss|theguardian.com|EN|cinema",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 32,
+    "error": null
+  },
+  {
+    "row": "en-guardian-games|The Guardian Games|https://www.theguardian.com/games/rss|theguardian.com|EN|gaming",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 7,
+    "error": null
+  },
+  {
+    "row": "en-guardian|The Guardian|https://www.theguardian.com/international/rss|theguardian.com|EN|general",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 111,
+    "error": null
+  },
+  {
+    "row": "en-verge|The Verge|https://www.theverge.com/rss/index.xml|theverge.com|EN|technology",
+    "ok": true,
+    "status": 200,
+    "root": "feed",
+    "items": 10,
+    "error": null
+  },
+  {
+    "row": "es-20minutos|20 Minutos|https://www.20minutos.es/rss/|20minutos.es|ES|general",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 191,
+    "error": null
+  },
+  {
+    "row": "es-3djuegos|3DJuegos|https://www.3djuegos.com/index.xml|3djuegos.com|ES|gaming",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 27,
+    "error": null
+  },
+  {
+    "row": "es-as|AS|https://feeds.as.com/mrss-s/pages/as/site/as.com/portada|as.com|ES|sports",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 64,
+    "error": null
+  },
+  {
+    "row": "es-bbc|BBC Mundo|https://feeds.bbci.co.uk/mundo/rss.xml|bbc.com|ES|general",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 35,
+    "error": null
+  },
+  {
+    "row": "es-blogcine|Blog de cine RTVE|https://www.rtve.es/rss/temas/cine.xml|rtve.es|ES|cinema",
+    "ok": false,
+    "status": 0,
+    "root": "",
+    "items": 0,
+    "error": "Response status code does not indicate success: 404 (Not Found)."
+  },
+  {
+    "row": "es-economista|El Economista|https://www.eleconomista.es/rss/rss-seleccion-ee.php|eleconomista.es|ES|economy",
+    "ok": false,
+    "status": 0,
+    "root": "",
+    "items": 0,
+    "error": "Response status code does not indicate success: 403 (Forbidden)."
+  },
+  {
+    "row": "es-eldiario|elDiario.es|https://www.eldiario.es/rss/|eldiario.es|ES|politics",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 105,
+    "error": null
+  },
+  {
+    "row": "es-espinof|Espinof|https://www.espinof.com/index.xml|espinof.com|ES|cinema",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 20,
+    "error": null
+  },
+  {
+    "row": "es-genbeta|Genbeta|https://www.genbeta.com/index.xml|genbeta.com|ES|technology",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 16,
+    "error": null
+  },
+  {
+    "row": "es-japonismo|Japonismo|https://japonismo.com/feed|japonismo.com|ES|culture",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 10,
+    "error": null
+  },
+  {
+    "row": "es-marca|Marca|https://e00-marca.uecdn.es/rss/portada.xml|marca.com|ES|sports",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 74,
+    "error": null
+  },
+  {
+    "row": "es-microsiervos|Microsiervos|https://www.microsiervos.com/index.xml|microsiervos.com|ES|technology",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 15,
+    "error": null
+  },
+  {
+    "row": "es-mundo|El Mundo|https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml|elmundo.es|ES|general",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 24,
+    "error": null
+  },
+  {
+    "row": "es-pais|El País|https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada|elpais.com|ES|general",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 98,
+    "error": null
+  },
+  {
+    "row": "es-ramen|Ramen para Dos|https://ramenparados.com/feed/|ramenparados.com|ES|anime",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 10,
+    "error": null
+  },
+  {
+    "row": "es-rtve|RTVE|https://www.rtve.es/rss/noticias.xml|rtve.es|ES|general",
+    "ok": false,
+    "status": 0,
+    "root": "",
+    "items": 0,
+    "error": "Exception calling \"Load\" with \"1\" argument(s): \"Data at the root level is invalid. Line 1, position 1.\""
+  },
+  {
+    "row": "es-sucesos|Europa Press Sucesos|https://www.europapress.es/rss/rss.aspx?ch=00066|europapress.es|ES|crime",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 10,
+    "error": null
+  },
+  {
+    "row": "es-vandal|Vandal|https://vandal.elespanol.com/xml.cgi|vandal.elespanol.com|ES|gaming",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 30,
+    "error": null
+  },
+  {
+    "row": "es-vidaextra|Vida Extra|https://www.vidaextra.com/index.xml|vidaextra.com|ES|gaming",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 20,
+    "error": null
+  },
+  {
+    "row": "es-xataka|Xataka|https://www.xataka.com/index.xml|xataka.com|ES|technology",
+    "ok": true,
+    "status": 200,
+    "root": "rss",
+    "items": 30,
+    "error": null
+  }
+]
