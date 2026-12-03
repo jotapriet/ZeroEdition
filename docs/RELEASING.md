@@ -31,6 +31,10 @@ La primera APK pública y las compilaciones de desarrollo tienen firmas distinta
 
 ## Landing en Vercel
 
+La web pública está en **https://zeroedition.vercel.app/**. Proyecto Vercel: `zeroedition`. La primera publicación se hizo con Drop to Deploy, subiendo exclusivamente HTML, CSS, logo y configuración estática, sin conectar la cuenta de GitHub a Vercel. Los pushes al repositorio no redespliegan automáticamente esta publicación.
+
+Para actualizarla sin integración Git, prepara una carpeta con el contenido de `landing/` y una copia de `vercel.json` cuyo `outputDirectory` sea `.`. Usa Drop to Deploy sobre el proyecto existente `zeroedition`, conservando la configuración de cabeceras. No subas la raíz del proyecto Android ni los archivos de firma. La importación Git descrita a continuación es una alternativa para configurar despliegues automáticos.
+
 Importa `jotapriet/ZeroEdition` con la raíz del repositorio como Root Directory y Framework Preset **Other**. `vercel.json` establece `landing` como directorio estático y omite instalación y compilación. Solo se sirve esa carpeta; el código Android y los archivos locales no son contenido web.
 
 La landing no usa dependencias, JavaScript, cookies ni analítica. Para verla localmente:

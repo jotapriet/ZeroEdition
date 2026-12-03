@@ -4,7 +4,7 @@
 
 Tu edición personal de noticias para Android. Un lector RSS local, offline-first, sin cuentas, sin servidores propios y sin tareas periódicas en segundo plano.
 
-**[Descargar APK](https://github.com/jotapriet/ZeroEdition/releases/latest/download/ZeroEdition.apk)** · **[Versiones y SHA-256](https://github.com/jotapriet/ZeroEdition/releases/latest)**
+**[Web de descarga](https://zeroedition.vercel.app/)** · **[Descargar APK](https://github.com/jotapriet/ZeroEdition/releases/latest/download/ZeroEdition.apk)** · **[Versiones y SHA-256](https://github.com/jotapriet/ZeroEdition/releases/latest)**
 
 Android 10 o superior. Descarga la APK y autoriza la instalación desde tu navegador cuando Android lo solicite. La versión pública usa una firma de distribución distinta de las builds de desarrollo: Android no permite actualizar entre ambas firmas. Desinstalar una app elimina sus datos locales.
 
