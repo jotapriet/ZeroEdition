@@ -20,6 +20,7 @@ import com.example.zeroedition.ui.components.NewsSkeletons
 import com.example.zeroedition.ui.model.*
 import com.example.zeroedition.ui.screens.*
 import com.example.zeroedition.ui.theme.EditionTheme
+import com.example.zeroedition.ui.update.AppUpdateDialog
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -32,7 +33,8 @@ import org.koin.core.parameter.parametersOf
 @Serializable data class Reader(val id: String)
 @Serializable data class CoverageRoute(val articleId: String, val topicId: String? = null)
 
-@Composable fun EditionApp(hub: HubViewModel) {
+@Composable fun EditionApp(hub: HubViewModel, updates: AppUpdateViewModel) {
+    val updateState by updates.state.collectAsStateWithLifecycle()
     val state by hub.state.collectAsStateWithLifecycle()
     val notice by hub.notice.collectAsStateWithLifecycle()
     val settings = (state as? HubState.Ready)?.preferences?.settings ?: UserSettings()
@@ -62,7 +64,10 @@ import org.koin.core.parameter.parametersOf
                             val onboardingBusy by hub.onboardingBusy.collectAsStateWithLifecycle()
                             if (!current.preferences.onboardingCompleted) OnboardingScreen(current.topics,
                                 current.sources.map { it.language }.distinct().sorted(), onboardingBusy, hub::finishOnboarding)
-                            else MainNavigation(hub, current, snackbar)
+                            else {
+                                MainNavigation(hub, current, snackbar, updates, updateState)
+                                if (updateState.showDialog) AppUpdateDialog(updateState, updates)
+                            }
                         }
                     }
                 }
@@ -70,7 +75,8 @@ import org.koin.core.parameter.parametersOf
         }
     }
 }
-@Composable private fun MainNavigation(hub: HubViewModel, data: HubState.Ready, snackbar: SnackbarHostState) {
+@Composable private fun MainNavigation(hub: HubViewModel, data: HubState.Ready, snackbar: SnackbarHostState,
+    updates: AppUpdateViewModel, updateState: AppUpdateState) {
     val nav = rememberNavController()
     var pendingEditionScroll by rememberSaveable { mutableStateOf(false) }
     val openEdition: () -> Unit = {
@@ -113,7 +119,7 @@ import org.koin.core.parameter.parametersOf
                 NewsListScreen(true, vm, hub, data, onOpen = { nav.navigate(Reader(it)) }, onSources = { nav.navigate(Sources) { launchSingleTop = true } }, onEdition = openEdition)
             }
             composable<Sources> { SourcesScreen(data, hub) }
-            composable<Settings> { SettingsScreen(data, hub) { nav.navigate(HiddenNewsRoute) { launchSingleTop = true } } }
+            composable<Settings> { SettingsScreen(data, hub, updateState, { updates.check() }, updates::show) { nav.navigate(HiddenNewsRoute) { launchSingleTop = true } } }
             composable<HiddenNewsRoute> {
                 val vm: HiddenNewsViewModel = koinViewModel()
                 HiddenNewsScreen(vm, hub) { nav.popBackStack() }

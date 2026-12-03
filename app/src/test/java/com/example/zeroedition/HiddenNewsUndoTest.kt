@@ -32,7 +32,7 @@ class HiddenNewsUndoTest {
         return HubViewModel(prefs, repository, CatalogInitializer {}, RefreshNews(prefs, sync, maintenance, {}),
             LoadArticle(network, extractor, readerStore), AddCustomSource(network, decoder, custom), maintenance)
     }
-    private fun card(id: String) = NewsCard(id, "source", "Source", "source", "Title", "Summary", null, 1, "ES", false, false, 1)
+    private fun card(id: String) = NewsCard(id, "source", "Source", "source", "Title", "Summary", null, 1, "ES", false, false, 1, url = "https://example.com/noticia")
 
     @Test fun rapidHidesKeepCorrectUndoTargetAndOldDismissCannotEraseNewNotice() = runTest {
         val restored = mutableListOf<HiddenArticleKey>()

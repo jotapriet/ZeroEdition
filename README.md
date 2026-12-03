@@ -17,6 +17,7 @@ Android 10 o superior. Descarga la APK y autoriza la instalación desde tu naveg
 - Noticias similares agrupadas con acceso a la cobertura de otros medios y ranking local por frescura y similitud de titulares.
 - Estados de lectura, ocultación con Deshacer, recuperación de noticias ocultas y bloqueo de medios.
 - Temas claro/oscuro y colores dinámicos.
+- Actualizaciones desde Ajustes y comprobación silenciosa al iniciar, con cambios de GitHub, descarga voluntaria y verificación de la APK antes de abrir el instalador.
 
 ## Proyecto
 

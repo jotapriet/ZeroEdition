@@ -68,8 +68,9 @@ fun relativeTime(at: Long?, now: Long): String {
         modifier = modifier.clip(RoundedCornerShape(12.dp)), onError = { failed = true })
 }
 @Composable fun ArticleCard(card: NewsCard, now: Long, saving: Boolean, onOpen: () -> Unit,
-    onSave: () -> Unit, onRead: () -> Unit, onMute: () -> Unit, onHide: (() -> Unit)? = null,
+    onSave: () -> Unit, onRead: () -> Unit, onMute: () -> Unit, onShare: () -> Unit, onHide: (() -> Unit)? = null,
     onCoverage: (() -> Unit)? = null) {
+    var menuExpanded by remember(card.id) { mutableStateOf(false) }
     OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth().testTag("article-${card.id}"), shape = RoundedCornerShape(20.dp)) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -108,9 +109,21 @@ fun relativeTime(at: Long?, now: Long): String {
                     Icon(if (card.isRead) Icons.Outlined.MarkEmailRead else Icons.Outlined.MarkEmailUnread,
                         if (card.isRead) "Marcar como no leída" else "Marcar como leída")
                 }
-                IconButton(onClick = onMute) { Icon(Icons.AutoMirrored.Outlined.VolumeOff, "Silenciar ${card.sourceName}") }
                 if (onHide != null) IconButton(onClick = onHide) { Icon(Icons.Outlined.VisibilityOff,
                     if (card.coverageCount > 1) "Ocultar esta versión" else "Ocultar noticia") }
+                Box {
+                    IconButton(onClick = { menuExpanded = true }) {
+                        Icon(Icons.Outlined.MoreVert, "Más opciones de la noticia")
+                    }
+                    DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                        DropdownMenuItem(text = { Text("Compartir noticia") },
+                            leadingIcon = { Icon(Icons.Outlined.Share, null) },
+                            onClick = { menuExpanded = false; onShare() })
+                        DropdownMenuItem(text = { Text("Silenciar medio") },
+                            leadingIcon = { Icon(Icons.AutoMirrored.Outlined.VolumeOff, null) },
+                            onClick = { menuExpanded = false; onMute() })
+                    }
+                }
             }
         }
     }

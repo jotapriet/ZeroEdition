@@ -9,12 +9,14 @@ import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.zeroedition.domain.model.*
 import com.example.zeroedition.ui.components.*
 import com.example.zeroedition.ui.model.*
+import com.example.zeroedition.ui.share.shareArticle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun NewsListScreen(savedMode: Boolean, vm: NewsListViewModel, hub: HubViewModel, data: HubState.Ready,
@@ -33,6 +35,7 @@ import com.example.zeroedition.ui.model.*
     val refreshing by hub.refresh.collectAsStateWithLifecycle()
     val saving by hub.saving.collectAsStateWithLifecycle()
     val now = rememberVisibleTime()
+    val androidContext = LocalContext.current
     val settings = data.preferences.settings
     val topics = data.topics
     val selectedTopic = topic?.takeIf { id -> topics.any { it.id == id } }
@@ -58,7 +61,8 @@ import com.example.zeroedition.ui.model.*
     val render: @Composable () -> Unit = {
         NewsPanel(panel, now, saving, if (savedMode) null else warning, refreshing.running, savedMode,
             onEmpty, retry, onSources, { onOpen(it.id) }, hub::save, hub::setRead,
-            { hub.block(it.publisherKey, true) }, if (panel is ListPanel.Content && vm.canLoadMore(panel.articles.size)) vm::loadMore else null,
+            { hub.block(it.publisherKey, true) }, { shareArticle(androidContext, it.title, it.url, hub::notify) },
+            if (panel is ListPanel.Content && vm.canLoadMore(panel.articles.size)) vm::loadMore else null,
             listState = listState, onHide = hub::hide, onCoverage = { onCoverage(it.id, selectedTopic) })
     }
     Scaffold(topBar = { TopAppBar(title = {

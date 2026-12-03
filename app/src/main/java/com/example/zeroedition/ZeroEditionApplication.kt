@@ -5,6 +5,7 @@ import com.example.zeroedition.di.databaseModule
 import com.example.zeroedition.di.networkModule
 import com.example.zeroedition.di.localNewsModule
 import com.example.zeroedition.di.uiModule
+import com.example.zeroedition.di.updateModule
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.disk.DiskCache
@@ -16,7 +17,7 @@ import org.koin.core.context.startKoin
 class ZeroEditionApplication : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
-        startKoin { androidContext(this@ZeroEditionApplication); modules(databaseModule, networkModule, localNewsModule, uiModule) }
+        startKoin { androidContext(this@ZeroEditionApplication); modules(databaseModule, networkModule, localNewsModule, uiModule, updateModule) }
     }
     override fun newImageLoader(): ImageLoader = ImageLoader.Builder(this)
         .okHttpClient { getKoin().get<OkHttpClient>().newBuilder().addInterceptor { chain ->

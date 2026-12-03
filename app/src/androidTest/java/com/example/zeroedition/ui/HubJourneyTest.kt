@@ -33,6 +33,10 @@ class HubJourneyTest {
         testDatabase = Room.inMemoryDatabaseBuilder(InstrumentationRegistry.getInstrumentation().targetContext,
             NewsDatabase::class.java).build()
         loadKoinModules(module {
+            single<AppUpdates> { object : AppUpdates {
+                override suspend fun latest(): AppUpdate? = null
+                override suspend fun download(update: AppUpdate, onProgress: (Int) -> Unit): String = error("No updates in the feed journey")
+            } }
             single<NewsDatabase> { testDatabase }
             single<UserPreferencesRepository> { prefs }
             single<NewsNetwork> { object : NewsNetwork {
@@ -62,13 +66,16 @@ class HubJourneyTest {
         compose.waitUntil(15000) { compose.onAllNodesWithText("Crear mi edición").fetchSemanticsNodes().isNotEmpty() }
         capture("onboarding")
         compose.onNodeWithText("Crear mi edición").performScrollTo().performClick()
-        compose.waitUntil(15000) { compose.onAllNodesWithText("Una noticia para tu edición").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(30000) { compose.onAllNodesWithText("Una noticia para tu edición").fetchSemanticsNodes().isNotEmpty() }
+        // Cards arrive before the asynchronous grouping maintenance finishes.
+        compose.waitUntil(30000) { compose.onAllNodesWithText("Ver cobertura de otros medios").fetchSemanticsNodes().isNotEmpty() }
         capture("edition")
         compose.onNodeWithText("Ver cobertura de otros medios").performClick()
         compose.waitUntil(5000) { compose.onAllNodesWithText("Una noticia para tu edición").fetchSemanticsNodes().size >= 2 }
         capturePhase5("event-coverage")
         compose.onAllNodesWithText("Una noticia para tu edición")[1].performClick()
         compose.waitUntil(10000) { compose.onAllNodesWithText("Una lectura sin distracciones").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("A TU RITMO").assertDoesNotExist()
         compose.onNodeWithContentDescription("Volver").performClick()
         compose.waitUntil(5000) { compose.onAllNodesWithText("Leída").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithContentDescription("Volver a Edición").performClick()

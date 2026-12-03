@@ -1,7 +1,6 @@
 package com.example.zeroedition.ui.screens
 
 import android.content.ActivityNotFoundException
-import android.content.Intent
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.layout.*
@@ -27,6 +26,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.zeroedition.domain.model.*
 import com.example.zeroedition.ui.components.*
 import com.example.zeroedition.ui.model.*
+import com.example.zeroedition.ui.share.shareArticle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun ReaderScreen(vm: ReaderViewModel, hub: HubViewModel, settings: UserSettings, onBack: () -> Unit) {
@@ -50,9 +50,7 @@ import com.example.zeroedition.ui.model.*
                     if (article?.isSaved == true) "Quitar de guardados" else "Guardar para leer sin conexión")
             }
             IconButton(onClick = {
-                if (article != null) try { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "${article.title}\n${article.url}")
-                }, "Compartir noticia")) } catch (_: ActivityNotFoundException) { hub.notify("No hay aplicaciones para compartir") }
+                if (article != null) shareArticle(context, article.title, article.url, hub::notify)
             }, enabled = article != null) { Icon(Icons.Outlined.Share, "Compartir noticia") }
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, "Más opciones de lectura") }
@@ -72,7 +70,7 @@ import com.example.zeroedition.ui.model.*
                 verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 item {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        Text("A TU RITMO", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.weight(1f))
                         TextButton(onClick = { hub.updateSettings { it.copy(readerFontScale = (it.readerFontScale - 0.1f).coerceAtLeast(0.8f)) } },
                             enabled = settings.readerFontScale > 0.8f, modifier = Modifier.semantics { contentDescription = "Reducir tamaño de lectura" }) { Text("A−", fontSize = 18.sp) }
                         TextButton(onClick = { hub.updateSettings { it.copy(readerFontScale = (it.readerFontScale + 0.1f).coerceAtMost(1.6f)) } },

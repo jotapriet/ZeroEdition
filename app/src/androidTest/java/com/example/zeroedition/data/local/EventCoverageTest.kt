@@ -33,6 +33,7 @@ class EventCoverageTest {
         seedStories()
         val repo = RoomHubRepository(db)
         val settings = UserSettings(topicIds = setOf("general"))
+        assertEquals("https://example.com/b", repo.edition(settings, null, 2).first().first().url)
         val cards = repo.edition(settings, null, 2).first()
         assertEquals(listOf("b", "c"), cards.map { it.id })
         assertEquals(3, cards.first().coverageCount)

@@ -14,14 +14,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import com.example.zeroedition.domain.model.*
 import com.example.zeroedition.ui.model.*
+import com.example.zeroedition.ui.update.AppUpdateSettings
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
-@Composable fun SettingsScreen(data: HubState.Ready, hub: HubViewModel, onHiddenNews: () -> Unit) {
+@Composable fun SettingsScreen(data: HubState.Ready, hub: HubViewModel, updateState: AppUpdateState,
+    onCheckUpdates: () -> Unit, onShowUpdate: () -> Unit, onHiddenNews: () -> Unit) {
     val settings = data.preferences.settings
     var scale by remember(settings.readerFontScale) { mutableFloatStateOf(settings.readerFontScale) }
     Scaffold(topBar = { TopAppBar(title = { Text("Ajustes", fontFamily = FontFamily.Serif, style = MaterialTheme.typography.headlineMedium) }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             Text("Una edición a tu medida", style = MaterialTheme.typography.titleLarge)
+            AppUpdateSettings(updateState, onCheckUpdates, onShowUpdate)
             OutlinedButton(onClick = onHiddenNews, modifier = Modifier.fillMaxWidth()) { Text("Noticias ocultas") }
             Text("Idiomas de lectura", style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -17,7 +17,7 @@ import com.example.zeroedition.ui.model.*
     warning: String? = null, refreshing: Boolean = false, savedMode: Boolean = false,
     onEmptyAction: (EmptyAction) -> Unit, onRetry: () -> Unit, onSources: () -> Unit,
     onOpen: (NewsCard) -> Unit, onSave: (NewsCard) -> Unit, onRead: (NewsCard) -> Unit,
-    onMute: (NewsCard) -> Unit, onLoadMore: (() -> Unit)? = null,
+    onMute: (NewsCard) -> Unit, onShare: (NewsCard) -> Unit, onLoadMore: (() -> Unit)? = null,
     listState: LazyListState = rememberLazyListState(), onHide: ((NewsCard) -> Unit)? = null,
     onCoverage: ((NewsCard) -> Unit)? = null) {
     Column(Modifier.fillMaxSize()) {
@@ -36,7 +36,7 @@ import com.example.zeroedition.ui.model.*
             is ListPanel.Empty -> item { EmptyState(panel.title, panel.body, panel.label) { onEmptyAction(panel.action) } }
             is ListPanel.Content -> {
                 items(panel.articles, key = { it.id }) { card -> ArticleCard(card, now, card.id in saving,
-                    { onOpen(card) }, { onSave(card) }, { onRead(card) }, { onMute(card) },
+                    { onOpen(card) }, { onSave(card) }, { onRead(card) }, { onMute(card) }, { onShare(card) },
                     if (!savedMode && onHide != null) ({ onHide(card) }) else null,
                     if (!savedMode && onCoverage != null && card.coverageCount > 1) ({ onCoverage(card) }) else null) }
                 if (onLoadMore != null) item { OutlinedButton(onClick = onLoadMore, modifier = Modifier.fillMaxWidth()) { Text("Cargar más noticias") } }

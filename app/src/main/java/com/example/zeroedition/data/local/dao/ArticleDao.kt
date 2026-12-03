@@ -47,7 +47,7 @@ interface ArticleDao {
         UNION ALL SELECT id FROM visible WHERE clusterKey IS NULL
     )
     SELECT a.id, a.sourceId, s.name AS sourceName, s.publisherKey, a.title, a.summary,
-        a.imageUrl, a.publishedAt, a.language, a.isRead, a.isSaved, a.clusterKey,
+        a.imageUrl, a.publishedAt, a.language, a.isRead, a.isSaved, a.canonicalUrl AS url, a.clusterKey,
         COALESCE(t.relatedSourceCount, 1) AS relatedSourceCount, COALESCE(t.coverageCount, 1) AS coverageCount
     FROM representatives r JOIN articles a ON a.id = r.id JOIN sources s ON s.id = a.sourceId
     LEFT JOIN totals t ON t.clusterKey = a.clusterKey
@@ -56,7 +56,7 @@ interface ArticleDao {
         hideRead: Boolean, limit: Int): Flow<List<com.example.zeroedition.domain.model.NewsCard>>
 
     @Query("""SELECT a.id, a.sourceId, s.name AS sourceName, s.publisherKey, a.title, a.summary,
-        a.imageUrl, a.publishedAt, a.language, a.isRead, a.isSaved, a.clusterKey,
+        a.imageUrl, a.publishedAt, a.language, a.isRead, a.isSaved, a.canonicalUrl AS url, a.clusterKey,
         a.relatedSourceCount, 1 AS coverageCount FROM articles a JOIN sources s ON s.id = a.sourceId
         WHERE (a.id = :articleId OR a.clusterKey = (SELECT clusterKey FROM articles WHERE id = :articleId))
         AND s.isEnabled = 1 AND s.isBlocked = 0 AND a.language IN (:languages)
@@ -67,7 +67,7 @@ interface ArticleDao {
     fun observeCoverage(articleId: String, languages: List<String>, topicIds: List<String>, allTopics: Boolean,
         topicId: String?): Flow<List<com.example.zeroedition.domain.model.NewsCard>>
     @Query("""SELECT a.id, a.sourceId, s.name AS sourceName, s.publisherKey, a.title, a.summary,
-        a.imageUrl, a.publishedAt, a.language, a.isRead, a.isSaved, a.relatedSourceCount, a.clusterKey, 1 AS coverageCount
+        a.imageUrl, a.publishedAt, a.language, a.isRead, a.isSaved, a.canonicalUrl AS url, a.relatedSourceCount, a.clusterKey, 1 AS coverageCount
         FROM articles a JOIN sources s ON s.id = a.sourceId WHERE a.isSaved = 1
         AND (:topicId IS NULL OR EXISTS (SELECT 1 FROM article_topics t WHERE t.articleId = a.id AND t.topicId = :topicId))
         AND (instr(lower(a.title), lower(:query)) > 0 OR instr(lower(COALESCE(a.contentText, a.summary)), lower(:query)) > 0)

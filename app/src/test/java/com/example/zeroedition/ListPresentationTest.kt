@@ -14,7 +14,7 @@ class ListPresentationTest {
         assertTrue(presentList(empty, ListContext(false, failedSources = 3)) is ListPanel.Failed)
     }
     @Test fun remoteFailuresNeverHideLocalArticles() {
-        val cards = listOf(NewsCard("a", "s", "Source", "source", "Title", "Summary", null, 1, "ES", false, false, 1))
+        val cards = listOf(NewsCard("a", "s", "Source", "source", "Title", "Summary", null, 1, "ES", false, false, 1, url = "https://example.com/noticia"))
         assertEquals(ListPanel.Content(cards), presentList(NewsListState.Ready(cards), ListContext(false, failedSources = 3, refreshError = "offline")))
     }
     @Test fun savedSearchEmptyLibraryAndDisabledSourcesHaveDifferentActions() {
