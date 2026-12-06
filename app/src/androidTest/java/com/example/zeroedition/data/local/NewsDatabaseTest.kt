@@ -24,6 +24,20 @@ class NewsDatabaseTest {
     }
     @After fun close() = db.close()
 
+    @Test fun customTopicCanBeAssignedToUserFeedAndRejectsDuplicateNames() = runBlocking {
+        val repository = com.example.zeroedition.data.repository.RoomHubRepository(db)
+        val topic = repository.addTopic("  Astronomía   amateur  ")
+        assertEquals("Astronomía amateur", topic.name)
+        val sourceId = RoomNewsStore(db).add("https://example.com/custom.xml",
+            FeedDocument("Mi fuente", "https://example.com", emptyList()), "ES", setOf(topic.id))
+        assertEquals(listOf(topic), repository.sources().first().single { it.id == sourceId }.topics)
+        try {
+            repository.addTopic("astronomía amateur")
+            fail("Debe rechazar nombres duplicados")
+        } catch (_: IllegalArgumentException) { }
+        assertEquals(listOf(topic), repository.topics().first())
+    }
+
     @Test fun restoringAfterCacheEvictionRebuildsMetadataAndKeepsOriginalReadState() = runBlocking {
         val now = System.currentTimeMillis()
         val old = now - 8 * 24 * 3600000L

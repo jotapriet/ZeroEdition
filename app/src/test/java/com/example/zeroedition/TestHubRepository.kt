@@ -5,6 +5,7 @@ import com.example.zeroedition.domain.repository.*
 import kotlinx.coroutines.flow.*
 
 open class TestHubRepository : HubRepository {
+    override suspend fun addTopic(name: String) = TopicOption("custom-test", name)
     override fun topics() = flowOf(emptyList<TopicOption>())
     override fun sources() = flowOf(emptyList<SourceInfo>())
     override fun edition(settings: UserSettings, topicId: String?, limit: Int) = flowOf(emptyList<NewsCard>())

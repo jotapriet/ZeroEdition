@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface HubRepository {
     fun topics(): Flow<List<TopicOption>>
+    suspend fun addTopic(name: String): TopicOption
     fun sources(): Flow<List<SourceInfo>>
     fun edition(settings: UserSettings, topicId: String?, limit: Int): Flow<List<NewsCard>>
     fun coverage(query: CoverageQuery, settings: UserSettings): Flow<List<NewsCard>>

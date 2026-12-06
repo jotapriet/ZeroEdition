@@ -28,6 +28,13 @@ import com.example.zeroedition.ui.model.*
     var topic by rememberSaveable { mutableStateOf<String?>(null) }
     var language by rememberSaveable { mutableStateOf<String?>(null) }
     var adding by rememberSaveable { mutableStateOf(false) }
+    var creatingTopic by rememberSaveable { mutableStateOf(false) }
+    var topicBaseline by rememberSaveable { mutableIntStateOf(0) }
+    val topicState by hub.addingTopic.collectAsStateWithLifecycle()
+    val openTopic = { hub.dismissTopicError(); topicBaseline = topicState.completed; creatingTopic = true }
+    LaunchedEffect(creatingTopic, topicState.completed) {
+        if (creatingTopic && topicState.completed > topicBaseline) creatingTopic = false
+    }
     var addBaseline by rememberSaveable { mutableIntStateOf(0) }
     val addState by hub.adding.collectAsStateWithLifecycle()
     LaunchedEffect(adding, addState.completed) { if (adding && addState.completed > addBaseline) adding = false }
@@ -38,6 +45,10 @@ import com.example.zeroedition.ui.model.*
             Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = !blocked, onClick = { blocked = false }, label = { Text("Tus fuentes") })
                 FilterChip(selected = blocked, onClick = { blocked = true }, label = { Text("Silenciados") })
+            }
+            TextButton(onClick = openTopic, modifier = Modifier.padding(horizontal = 12.dp)) {
+                Icon(Icons.Outlined.Add, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp)); Text("Crear tema personalizado")
             }
             TopicChips(data.topics, topic) { topic = it }
             androidx.compose.foundation.lazy.LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -73,11 +84,26 @@ import com.example.zeroedition.ui.model.*
         }
     }
     if (adding) AddFeedDialog(data.topics, addState, onDismiss = { if (!addState.running) adding = false },
-        onAdd = hub::addFeed)
+        onAdd = hub::addFeed, onCreateTopic = openTopic)
+    if (creatingTopic) AddTopicDialog(topicState,
+        onDismiss = { if (!topicState.running) creatingTopic = false }, onAdd = hub::addTopic)
+}
+@Composable private fun AddTopicDialog(state: AddFeedState, onDismiss: () -> Unit, onAdd: (String) -> Unit) {
+    var name by rememberSaveable { mutableStateOf("") }
+    AlertDialog(onDismissRequest = onDismiss, title = { Text("Crear tema personalizado") }, text = {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("Elige un nombre y después añade tus fuentes RSS a este tema.")
+            OutlinedTextField(value = name, onValueChange = { name = it.take(60) },
+                label = { Text("Nombre del tema") }, singleLine = true, enabled = !state.running)
+            state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        }
+    }, confirmButton = { TextButton(onClick = { onAdd(name) }, enabled = name.isNotBlank() && !state.running) {
+        Text(if (state.running) "Creando…" else "Crear tema")
+    } }, dismissButton = { TextButton(onClick = onDismiss, enabled = !state.running) { Text("Cancelar") } })
 }
 @OptIn(ExperimentalLayoutApi::class)
 @Composable private fun AddFeedDialog(topics: List<TopicOption>, state: AddFeedState, onDismiss: () -> Unit,
-    onAdd: (String, String, Set<String>) -> Unit) {
+    onAdd: (String, String, Set<String>) -> Unit, onCreateTopic: () -> Unit) {
     var url by rememberSaveable { mutableStateOf("") }
     var language by rememberSaveable { mutableStateOf("ES") }
     var selected by rememberSaveable { mutableStateOf(listOf<String>()) }
@@ -89,6 +115,7 @@ import com.example.zeroedition.ui.model.*
             item { OutlinedTextField(value = language, onValueChange = { language = it.uppercase().filter(Char::isLetter).take(3) },
                 label = { Text("Idioma · ES, EN, JA…") }, singleLine = true, enabled = !state.running) }
             item { Text("Temas", style = MaterialTheme.typography.titleSmall) }
+            item { TextButton(onClick = onCreateTopic, enabled = !state.running) { Text("Crear tema personalizado") } }
             item { FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 topics.forEach { topic -> FilterChip(selected = topic.id in selected, enabled = !state.running,
                     onClick = { selected = toggle(selected, topic.id) }, label = { Text(topic.name) }) }

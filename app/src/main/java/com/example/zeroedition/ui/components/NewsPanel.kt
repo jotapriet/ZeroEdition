@@ -6,12 +6,15 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.unit.dp
 import com.example.zeroedition.domain.model.NewsCard
 import com.example.zeroedition.ui.model.*
+import kotlinx.coroutines.delay
 
 @Composable fun NewsPanel(panel: ListPanel, now: Long, saving: Set<String> = emptySet(),
     warning: String? = null, refreshing: Boolean = false, savedMode: Boolean = false,
@@ -20,10 +23,23 @@ import com.example.zeroedition.ui.model.*
     onMute: (NewsCard) -> Unit, onShare: (NewsCard) -> Unit, onLoadMore: (() -> Unit)? = null,
     listState: LazyListState = rememberLazyListState(), onHide: ((NewsCard) -> Unit)? = null,
     onCoverage: ((NewsCard) -> Unit)? = null) {
+    var warningDismissed by rememberSaveable(warning, refreshing) { mutableStateOf(false) }
+    val showWarning = warning != null && panel is ListPanel.Content && !refreshing && !warningDismissed
+    val accessibility = LocalAccessibilityManager.current
+    LaunchedEffect(showWarning, warning, accessibility) {
+        if (showWarning) {
+            val timeout = accessibility?.calculateRecommendedTimeoutMillis(
+                originalTimeoutMillis = 8_000L, containsIcons = true,
+                containsText = true, containsControls = true) ?: 8_000L
+            delay(timeout)
+            warningDismissed = true
+        }
+    }
     Column(Modifier.fillMaxSize()) {
-        if (warning != null && panel is ListPanel.Content && !refreshing) Box(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
-            RecoveryBanner("Algunas fuentes no se han actualizado", warning,
-                "Reintentar actualización", onRetry, "Ver fuentes", onSources)
+        if (showWarning) Box(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
+            RecoveryBanner("Algunas fuentes no se han actualizado", warning!!,
+                "Reintentar actualización", onRetry, "Ver fuentes", onSources,
+                onDismiss = { warningDismissed = true })
         }
         LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag(if (savedMode) "saved-articles" else "edition-articles"), state = listState, contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         when (panel) {

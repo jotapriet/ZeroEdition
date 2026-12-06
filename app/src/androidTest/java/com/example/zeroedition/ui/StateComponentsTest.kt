@@ -80,6 +80,27 @@ class StateComponentsTest {
         assertTrue(retried)
         capture("offline-warning")
     }
+    @Test fun sourceWarningCanBeDismissedWithoutHidingArticles() {
+        showWarning()
+        compose.onNodeWithContentDescription("Cerrar aviso").performClick()
+        compose.onNodeWithText("Algunas fuentes no se han actualizado").assertDoesNotExist()
+        compose.onNodeWithText(card.title).assertIsDisplayed()
+    }
+    @Test fun sourceWarningDisappearsAutomatically() {
+        compose.mainClock.autoAdvance = false
+        showWarning()
+        compose.onNodeWithText("Algunas fuentes no se han actualizado").assertIsDisplayed()
+        compose.mainClock.advanceTimeBy(9_000)
+        compose.onNodeWithText("Algunas fuentes no se han actualizado").assertDoesNotExist()
+        compose.onNodeWithText(card.title).assertIsDisplayed()
+    }
+    private fun showWarning() {
+        compose.setContent { EditionTheme(UserSettings(dynamicColor = false)) {
+            NewsPanel(ListPanel.Content(listOf(card)), 1, warning = "Dos fuentes pendientes",
+                onEmptyAction = {}, onRetry = {}, onSources = {}, onOpen = {}, onSave = {},
+                onRead = {}, onMute = {}, onShare = {})
+        } }
+    }
     @Test fun queryErrorOffersRetryAndSourceReview() {
         var retried = false
         var reviewed = false

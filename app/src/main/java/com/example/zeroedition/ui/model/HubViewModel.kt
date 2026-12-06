@@ -35,6 +35,25 @@ class HubViewModel(private val prefs: UserPreferencesRepository, private val rep
     val saving = mutableSaving.asStateFlow()
     private val mutableAdd = MutableStateFlow(AddFeedState())
     val adding = mutableAdd.asStateFlow()
+    private val mutableTopicAdd = MutableStateFlow(AddFeedState())
+    val addingTopic = mutableTopicAdd.asStateFlow()
+    fun dismissTopicError() { mutableTopicAdd.update { it.copy(error = null) } }
+    fun addTopic(name: String) {
+        if (mutableTopicAdd.value.running) return
+        mutableTopicAdd.update { it.copy(running = true, error = null) }
+        viewModelScope.launch {
+            try {
+                val topic = repository.addTopic(name)
+                prefs.updateSettings { settings ->
+                    if (settings.topicIds.isEmpty()) settings else settings.copy(topicIds = settings.topicIds + topic.id)
+                }
+                mutableTopicAdd.update { it.copy(completed = it.completed + 1) }
+                notify("Tema creado. Añade una fuente RSS y selecciona este tema")
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (error: Exception) { mutableTopicAdd.update { it.copy(error = message(error)) } }
+            finally { mutableTopicAdd.update { it.copy(running = false) } }
+        }
+    }
     private val mutableOnboarding = MutableStateFlow(false)
     val onboardingBusy = mutableOnboarding.asStateFlow()
     private val commands = MutableSharedFlow<Command>(extraBufferCapacity = 16)

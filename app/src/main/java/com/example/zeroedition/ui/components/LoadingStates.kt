@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
@@ -42,10 +44,17 @@ import androidx.compose.ui.unit.dp
 }
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun RecoveryBanner(title: String, body: String, action: String, onAction: () -> Unit,
-    secondary: String? = null, onSecondary: () -> Unit = {}, enabled: Boolean = true) {
+    secondary: String? = null, onSecondary: () -> Unit = {}, enabled: Boolean = true,
+    onDismiss: (() -> Unit)? = null) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+            Row(Modifier.fillMaxWidth()) {
+                Text(title, style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f).semantics { heading() })
+                if (onDismiss != null) IconButton(onClick = onDismiss) {
+                    Icon(Icons.Outlined.Close, contentDescription = "Cerrar aviso")
+                }
+            }
             Text(body, style = MaterialTheme.typography.bodyMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = onAction, enabled = enabled) { Text(action) }

@@ -10,6 +10,16 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 
 class RoomHubRepository(private val db: NewsDatabase) : HubRepository {
+    override suspend fun addTopic(name: String): TopicOption = db.withTransaction {
+        val cleaned = name.trim().replace(Regex("\\s+"), " ")
+        require(cleaned.length in 1..60) { "El tema debe tener entre 1 y 60 caracteres" }
+        val existing = db.topicDao().observeAll().first()
+        require(existing.none { it.name.equals(cleaned, ignoreCase = true) }) { "Ya existe un tema con ese nombre" }
+        val topic = com.example.zeroedition.data.local.entity.TopicEntity(
+            "custom-${java.util.UUID.randomUUID()}", cleaned, (existing.maxOfOrNull { it.sortOrder } ?: 0) + 1)
+        db.topicDao().insertMissing(listOf(topic))
+        TopicOption(topic.id, topic.name)
+    }
     override fun topics() = db.topicDao().observeAll().map { list -> list.map { TopicOption(it.id, it.name) } }
     override fun sources() = db.sourceDao().observeAll().map { list -> list.map {
         val s = it.source
